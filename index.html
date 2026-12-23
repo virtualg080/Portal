@@ -92,6 +92,7 @@
   iframe{transform:none;transition:opacity .2s,visibility .2s}
   iframe.lihat{transform:none}
   .utama{transition:none}
+  nav .item:nth-child(4),.kartu button:nth-child(4){animation-delay:.56s}
 </style>
 </head>
 <body>
@@ -123,7 +124,8 @@
   const MENU = [
     { nama: "BAPS",           ikon: "📋", url: "https://script.google.com/macros/s/AKfycbwlOM9uT2HDzN95bMzcscU_6jQxTMFYOdghsKYUDd4b1qY1zgQQ3AUXiifUusxAjRXi/exec" },
     { nama: "Pengajuan Toko", ikon: "🏬", url: "https://script.google.com/macros/s/AKfycbySbYXQZsUaESSmydk5B2I_DavCNuZwhpDVfhOGR2HZ9HQNjAk3-Lk1ZbgAtlRb-4pb/exec" },
-    { nama: "CEK PRESENSI",   ikon: "🕒", url: "https://script.google.com/macros/s/AKfycbwf3RG1jS_e71Rw6nv1ESvMvNJp7wBIABzXnJxxt4p5uB8LIsdQ7bY0vVagDlvfqJK2/exec" }
+    { nama: "CEK PRESENSI",   ikon: "🕒", url: "https://script.google.com/macros/s/AKfycbwf3RG1jS_e71Rw6nv1ESvMvNJp7wBIABzXnJxxt4p5uB8LIsdQ7bY0vVagDlvfqJK2/exec" },
+    { nama: "Musik",          ikon: "🎵", url: "https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M" }
   ];
   // ================================
 
@@ -161,9 +163,11 @@
   }
 
   function buka(app) {
+    if (app.tabBaru) { window.open(app.url, "_blank", "noopener"); return; }
     if (!frames.has(app.url)) {
       const f = document.createElement("iframe");
       f.title = app.nama;
+      f.allow = "autoplay; encrypted-media; clipboard-write";
       f.onload = () => { f.dataset.siap = "ya"; if (aktif === app.url) { f.classList.add("lihat"); $("#muat").hidden = true; } };
       f.src = app.url;
       $("main").append(f);
