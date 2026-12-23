@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal Aplikasi</title>
+<style>
+  :root{--bg:#f4f6fb;--side:#111827;--teks:#cbd5e1;--aksen:#6366f1}
+  *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
+  body{display:flex;height:100vh;height:100dvh;overflow:hidden;background:var(--bg);
+       font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  aside{width:250px;flex:none;background:var(--side);color:var(--teks);padding:20px 14px;
+        overflow-y:auto;transition:margin .25s}
+  body.tutup aside{margin-left:-250px}
+  .logo{color:#fff;font-size:19px;font-weight:700;padding:0 10px 20px}
+  summary{cursor:pointer;padding:11px 10px;border-radius:10px;font-weight:600}
+  summary:hover{background:#1f2937}
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  .item{display:block;width:100%;text-align:left;padding:10px 12px 10px 28px;
+        border-radius:10px;margin:2px 0}
+  .item:hover{background:#1f2937;color:#fff}
+  .item.aktif{background:var(--aksen);color:#fff}
+  .utama{flex:1;display:flex;flex-direction:column;min-width:0}
+  header{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#fff;
+         box-shadow:0 1px 6px #0000000f;z-index:1}
+  #toggle{font-size:22px;color:#111827;padding:2px 8px}
+  #judul{flex:1;font-size:16px;color:#111827;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  main{flex:1;position:relative}
+  iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+  #beranda{display:grid;place-content:center;height:100%;text-align:center;color:#64748b;padding:24px}
+  #beranda h2{color:#111827;margin-bottom:8px}
+  @media(max-width:700px){
+    aside{position:fixed;top:0;bottom:0;left:0;z-index:5;box-shadow:4px 0 20px #0004}
+    body.tutup aside{box-shadow:none}
+  }
+
+  /* ===== Glass ===== */
+  body{background:linear-gradient(135deg,#6366f1,#a855f7 50%,#ec4899)}
+  aside{position:fixed;top:12px;bottom:12px;left:12px;z-index:5;width:250px;border-radius:20px;
+        background:rgba(17,24,39,.55);color:#fff;border:1px solid rgba(255,255,255,.25);
+        -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+        box-shadow:0 8px 32px #0004;transition:transform .3s,visibility .3s}
+  body.tutup aside{margin-left:0;transform:translateX(-120%);visibility:hidden;box-shadow:none}
+  summary:hover,.item:hover{background:rgba(255,255,255,.15)}
+  .item.aktif{background:rgba(255,255,255,.28)}
+  .utama{transition:padding .3s}
+  header{background:rgba(255,255,255,.75)}
+  #beranda,#beranda h2{color:#fff}
+  #toggle{position:fixed;top:50%;left:274px;z-index:6;transform:translateY(-50%);
+          width:30px;height:56px;padding:0;border-radius:14px;font-size:22px;color:#fff;
+          background:rgba(17,24,39,.6);border:1px solid rgba(255,255,255,.35);
+          -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:left .3s}
+  body.tutup #toggle{left:4px}
+  @media(min-width:701px){ body:not(.tutup) .utama{padding-left:274px} }
+
+  /* ===== Tema mewah: hitam & emas ===== */
+  body{background:radial-gradient(circle at 15% 10%,#4a3b16,transparent 45%),
+       radial-gradient(circle at 90% 90%,#2b2312,transparent 50%),#0b0b0d}
+  aside{background:rgba(20,18,14,.6);border-color:rgba(212,175,55,.4);color:#e9e2cf}
+  .logo{font-family:Georgia,"Times New Roman",serif;letter-spacing:1px;color:#e6c66a;
+        border-bottom:1px solid rgba(212,175,55,.35);margin-bottom:12px}
+  summary{color:#e6c66a}
+  summary:hover,.item:hover{background:rgba(212,175,55,.14)}
+  .item.aktif{background:linear-gradient(135deg,#f3dc92,#b8922e);color:#17130a;font-weight:700}
+  header{background:#121214;border-bottom:1px solid rgba(212,175,55,.35)}
+  #judul{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:.5px;color:#e6c66a}
+  #beranda{color:#a89f8a}
+  #beranda h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;color:#e6c66a}
+  #toggle{background:rgba(20,18,14,.75);border-color:#d4af37;color:#e6c66a}
+  .item{padding-left:14px;margin:6px 0}
+</style>
+</head>
+<body>
+
+<button id="toggle" aria-label="Sembunyikan atau tampilkan menu">‹</button>
+
+<aside>
+  <div class="logo">✦ Portal Aplikasi</div>
+  <nav id="menu"></nav>
+</aside>
+
+<div class="utama">
+  <header>
+    <h1 id="judul">Beranda</h1>
+  </header>
+  <main>
+    <div id="beranda">
+      <h2>Selamat Datang</h2>
+      <p>Pilih aplikasi dari menu.</p>
+    </div>
+  </main>
+</div>
+
+<script>
+  // ===== UBAH BAGIAN INI SAJA =====
+  const MENU = [
+    { nama: "BAPS", url: "https://script.google.com/macros/s/AKfycbwlOM9uT2HDzN95bMzcscU_6jQxTMFYOdghsKYUDd4b1qY1zgQQ3AUXiifUusxAjRXi/exec" },
+    { nama: "Pengajuan Toko", url: "https://script.google.com/macros/s/AKfycbySbYXQZsUaESSmydk5B2I_DavCNuZwhpDVfhOGR2HZ9HQNjAk3-Lk1ZbgAtlRb-4pb/exec" },
+    { nama: "CEK PRESENSI", url: "https://script.google.com/macros/s/AKfycbwf3RG1jS_e71Rw6nv1ESvMvNJp7wBIABzXnJxxt4p5uB8LIsdQ7bY0vVagDlvfqJK2/exec" }
+  ];
+  // ================================
+
+  const $ = s => document.querySelector(s);
+  const hp = () => matchMedia("(max-width:700px)").matches;
+  const frames = new Map();
+  function aturMenu(tutup) {
+    document.body.classList.toggle("tutup", tutup);
+    $("#toggle").textContent = tutup ? "›" : "‹";
+  }
+  aturMenu(hp());
+  $("#toggle").onclick = () => aturMenu(!document.body.classList.contains("tutup"));
+
+  MENU.forEach(app => {
+    const b = document.createElement("button");
+    b.className = "item";
+    b.textContent = app.nama;
+    b.onclick = () => buka(app, b);
+    $("#menu").append(b);
+  });
+
+  function buka(app, tombol) {
+    if (!frames.has(app.url)) {
+      const f = document.createElement("iframe");
+      f.src = app.url;
+      f.title = app.nama;
+      $("main").append(f);
+      frames.set(app.url, f);
+    }
+    frames.forEach((f, url) => f.hidden = url !== app.url);
+    $("#beranda").hidden = true;
+    $("#judul").textContent = app.nama;
+    document.querySelectorAll(".item").forEach(x => x.classList.toggle("aktif", x === tombol));
+    if (hp()) aturMenu(true);
+  }
+</script>
+</body>
+</html>
