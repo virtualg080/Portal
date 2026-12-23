@@ -3,72 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0d">
 <title>Portal Aplikasi</title>
 <style>
-  :root{--bg:#f4f6fb;--side:#111827;--teks:#cbd5e1;--aksen:#6366f1}
+  @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap");
+  :root{--emas:#d4af37;--terang:#f3dc92;--garis:rgba(212,175,55,.28);
+        --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif}
   *{box-sizing:border-box;margin:0;padding:0}
   [hidden]{display:none!important}
-  body{display:flex;height:100vh;height:100dvh;overflow:hidden;background:var(--bg);
-       font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-  aside{width:250px;flex:none;background:var(--side);color:var(--teks);padding:20px 14px;
-        overflow-y:auto;transition:margin .25s}
-  body.tutup aside{margin-left:-250px}
-  .logo{color:#fff;font-size:19px;font-weight:700;padding:0 10px 20px}
-  summary{cursor:pointer;padding:11px 10px;border-radius:10px;font-weight:600}
-  summary:hover{background:#1f2937}
-  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
-  .item{display:block;width:100%;text-align:left;padding:10px 12px 10px 28px;
-        border-radius:10px;margin:2px 0}
-  .item:hover{background:#1f2937;color:#fff}
-  .item.aktif{background:var(--aksen);color:#fff}
-  .utama{flex:1;display:flex;flex-direction:column;min-width:0}
-  header{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#fff;
-         box-shadow:0 1px 6px #0000000f;z-index:1}
-  #toggle{font-size:22px;color:#111827;padding:2px 8px}
-  #judul{flex:1;font-size:16px;color:#111827;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  main{flex:1;position:relative}
-  iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
-  #beranda{display:grid;place-content:center;height:100%;text-align:center;color:#64748b;padding:24px}
-  #beranda h2{color:#111827;margin-bottom:8px}
-  @media(max-width:700px){
-    aside{position:fixed;top:0;bottom:0;left:0;z-index:5;box-shadow:4px 0 20px #0004}
-    body.tutup aside{box-shadow:none}
-  }
+  body{height:100vh;height:100dvh;overflow:hidden;color:#e9e2cf;
+       font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+       background:radial-gradient(circle at 12% 8%,#3d3113,transparent 42%),
+                  radial-gradient(circle at 88% 92%,#2a2110,transparent 48%),#0a0a0c}
+  button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+  button:focus-visible{outline:2px solid var(--terang);outline-offset:2px}
 
-  /* ===== Glass ===== */
-  body{background:linear-gradient(135deg,#6366f1,#a855f7 50%,#ec4899)}
-  aside{position:fixed;top:12px;bottom:12px;left:12px;z-index:5;width:250px;border-radius:20px;
-        background:rgba(17,24,39,.55);color:#fff;border:1px solid rgba(255,255,255,.25);
-        -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
-        box-shadow:0 8px 32px #0004;transition:transform .3s,visibility .3s}
-  body.tutup aside{margin-left:0;transform:translateX(-120%);visibility:hidden;box-shadow:none}
-  summary:hover,.item:hover{background:rgba(255,255,255,.15)}
-  .item.aktif{background:rgba(255,255,255,.28)}
-  .utama{transition:padding .3s}
-  header{background:rgba(255,255,255,.75)}
-  #beranda,#beranda h2{color:#fff}
-  #toggle{position:fixed;top:50%;left:274px;z-index:6;transform:translateY(-50%);
-          width:30px;height:56px;padding:0;border-radius:14px;font-size:22px;color:#fff;
-          background:rgba(17,24,39,.6);border:1px solid rgba(255,255,255,.35);
-          -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:left .3s}
+  aside{position:fixed;top:12px;bottom:12px;left:12px;width:256px;z-index:5;padding:22px 14px;
+        display:flex;flex-direction:column;border-radius:24px;border:1px solid var(--garis);
+        background:linear-gradient(160deg,rgba(48,40,22,.62),rgba(14,13,11,.68));
+        -webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);
+        box-shadow:0 20px 50px #0008,inset 0 1px 0 #ffffff14;transition:transform .35s,visibility .35s}
+  body.tutup aside{transform:translateX(-120%);visibility:hidden}
+  .merek{font:600 24px var(--serif);color:var(--terang);letter-spacing:1px;text-align:left;
+         padding:0 8px 18px;border-bottom:1px solid var(--garis);margin-bottom:14px}
+  nav{flex:1;overflow-y:auto}
+  .item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:9px 10px;
+        margin:6px 0;border-radius:16px;border:1px solid transparent;transition:.2s}
+  .item:hover{background:rgba(212,175,55,.12);border-color:var(--garis)}
+  .item.aktif{background:linear-gradient(135deg,var(--terang),#ad8627);color:#17130a;font-weight:700}
+  .ikon{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:12px;
+        font-size:19px;background:#00000059;border:1px solid var(--garis)}
+  footer{font-size:12px;color:#8d8570;text-align:center;padding-top:12px}
+
+  #toggle{position:fixed;top:50%;left:280px;transform:translateY(-50%);z-index:6;
+          width:30px;height:60px;border-radius:15px;font-size:22px;color:var(--terang);
+          background:rgba(20,18,14,.75);border:1px solid var(--emas);
+          -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:left .35s}
   body.tutup #toggle{left:4px}
-  @media(min-width:701px){ body:not(.tutup) .utama{padding-left:274px} }
 
-  /* ===== Tema mewah: hitam & emas ===== */
-  body{background:radial-gradient(circle at 15% 10%,#4a3b16,transparent 45%),
-       radial-gradient(circle at 90% 90%,#2b2312,transparent 50%),#0b0b0d}
-  aside{background:rgba(20,18,14,.6);border-color:rgba(212,175,55,.4);color:#e9e2cf}
-  .logo{font-family:Georgia,"Times New Roman",serif;letter-spacing:1px;color:#e6c66a;
-        border-bottom:1px solid rgba(212,175,55,.35);margin-bottom:12px}
-  summary{color:#e6c66a}
-  summary:hover,.item:hover{background:rgba(212,175,55,.14)}
-  .item.aktif{background:linear-gradient(135deg,#f3dc92,#b8922e);color:#17130a;font-weight:700}
-  header{background:#121214;border-bottom:1px solid rgba(212,175,55,.35)}
-  #judul{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:.5px;color:#e6c66a}
-  #beranda{color:#a89f8a}
-  #beranda h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;color:#e6c66a}
-  #toggle{background:rgba(20,18,14,.75);border-color:#d4af37;color:#e6c66a}
-  .item{padding-left:14px;margin:6px 0}
+  .utama{display:flex;flex-direction:column;height:100%;transition:padding .35s}
+  header{padding:16px 24px;border-bottom:1px solid var(--garis)}
+  h1{font:600 22px var(--serif);color:var(--terang);letter-spacing:.5px}
+  main{flex:1;position:relative;min-height:0}
+  iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+
+  #beranda{height:100%;overflow-y:auto;display:flex;padding:28px 40px}
+  .isi{margin:auto;width:100%;max-width:720px;text-align:center}
+  .isi h2{font:500 clamp(32px,7vw,52px) var(--serif);color:var(--terang)}
+  .isi p{color:#a89f8a;margin:6px 0 28px}
+  .kartu{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+  .kartu button{padding:24px 16px;border-radius:20px;border:1px solid var(--garis);
+                background:linear-gradient(160deg,#ffffff0f,#ffffff03);transition:.25s}
+  .kartu button:hover{transform:translateY(-4px);border-color:var(--emas);box-shadow:0 14px 30px #0007}
+  .kartu .ikon{margin:0 auto 12px;width:54px;height:54px;font-size:26px}
+
+  #muat{position:absolute;top:0;left:0;right:0;height:3px;z-index:2;overflow:hidden}
+  #muat::after{content:"";display:block;width:35%;height:100%;background:var(--emas);
+               animation:jalan 1s ease-in-out infinite}
+  @keyframes jalan{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
+  @media(min-width:701px){ body:not(.tutup) .utama{padding-left:280px} }
+  @media(prefers-reduced-motion:reduce){ *{transition:none!important} }
 </style>
 </head>
 <body>
@@ -76,18 +70,21 @@
 <button id="toggle" aria-label="Sembunyikan atau tampilkan menu">‹</button>
 
 <aside>
-  <div class="logo">✦ Portal Aplikasi</div>
+  <button class="merek" id="pulang">✦ Portal</button>
   <nav id="menu"></nav>
+  <footer id="tanggal"></footer>
 </aside>
 
 <div class="utama">
-  <header>
-    <h1 id="judul">Beranda</h1>
-  </header>
+  <header><h1 id="judul">Beranda</h1></header>
   <main>
+    <div id="muat" hidden></div>
     <div id="beranda">
-      <h2>Selamat Datang</h2>
-      <p>Pilih aplikasi dari menu.</p>
+      <div class="isi">
+        <h2 id="salam">Selamat Datang</h2>
+        <p>Silakan pilih layanan</p>
+        <div class="kartu" id="kartu"></div>
+      </div>
     </div>
   </main>
 </div>
@@ -95,44 +92,68 @@
 <script>
   // ===== UBAH BAGIAN INI SAJA =====
   const MENU = [
-    { nama: "BAPS", url: "https://script.google.com/macros/s/AKfycbwlOM9uT2HDzN95bMzcscU_6jQxTMFYOdghsKYUDd4b1qY1zgQQ3AUXiifUusxAjRXi/exec" },
-    { nama: "Pengajuan Toko", url: "https://script.google.com/macros/s/AKfycbySbYXQZsUaESSmydk5B2I_DavCNuZwhpDVfhOGR2HZ9HQNjAk3-Lk1ZbgAtlRb-4pb/exec" },
-    { nama: "CEK PRESENSI", url: "https://script.google.com/macros/s/AKfycbwf3RG1jS_e71Rw6nv1ESvMvNJp7wBIABzXnJxxt4p5uB8LIsdQ7bY0vVagDlvfqJK2/exec" }
+    { nama: "BAPS",           ikon: "📋", url: "https://script.google.com/macros/s/AKfycbwlOM9uT2HDzN95bMzcscU_6jQxTMFYOdghsKYUDd4b1qY1zgQQ3AUXiifUusxAjRXi/exec" },
+    { nama: "Pengajuan Toko", ikon: "🏬", url: "https://script.google.com/macros/s/AKfycbySbYXQZsUaESSmydk5B2I_DavCNuZwhpDVfhOGR2HZ9HQNjAk3-Lk1ZbgAtlRb-4pb/exec" },
+    { nama: "CEK PRESENSI",   ikon: "🕒", url: "https://script.google.com/macros/s/AKfycbwf3RG1jS_e71Rw6nv1ESvMvNJp7wBIABzXnJxxt4p5uB8LIsdQ7bY0vVagDlvfqJK2/exec" }
   ];
   // ================================
 
   const $ = s => document.querySelector(s);
   const hp = () => matchMedia("(max-width:700px)").matches;
   const frames = new Map();
+  let aktif = null;
+
   function aturMenu(tutup) {
     document.body.classList.toggle("tutup", tutup);
     $("#toggle").textContent = tutup ? "›" : "‹";
   }
-  aturMenu(hp());
-  $("#toggle").onclick = () => aturMenu(!document.body.classList.contains("tutup"));
 
-  MENU.forEach(app => {
+  function tombol(app, kelas) {
     const b = document.createElement("button");
-    b.className = "item";
-    b.textContent = app.nama;
-    b.onclick = () => buka(app, b);
-    $("#menu").append(b);
-  });
+    b.className = kelas;
+    const i = document.createElement("div");
+    i.className = "ikon";
+    i.textContent = app.ikon;
+    const n = document.createElement("span");
+    n.textContent = app.nama;
+    b.append(i, n);
+    b.onclick = () => buka(app);
+    return b;
+  }
 
-  function buka(app, tombol) {
+  function tampil(url, nama) {
+    aktif = url;
+    frames.forEach((f, u) => f.hidden = u !== url);
+    $("#beranda").hidden = url !== null;
+    $("#muat").hidden = url === null || frames.get(url).dataset.siap === "ya";
+    $("#judul").textContent = nama;
+    MENU.forEach((app, i) => $("#menu").children[i].classList.toggle("aktif", app.url === url));
+    if (hp()) aturMenu(true);
+  }
+
+  function buka(app) {
     if (!frames.has(app.url)) {
       const f = document.createElement("iframe");
-      f.src = app.url;
       f.title = app.nama;
+      f.onload = () => { f.dataset.siap = "ya"; if (aktif === app.url) $("#muat").hidden = true; };
+      f.src = app.url;
       $("main").append(f);
       frames.set(app.url, f);
     }
-    frames.forEach((f, url) => f.hidden = url !== app.url);
-    $("#beranda").hidden = true;
-    $("#judul").textContent = app.nama;
-    document.querySelectorAll(".item").forEach(x => x.classList.toggle("aktif", x === tombol));
-    if (hp()) aturMenu(true);
+    tampil(app.url, app.nama);
   }
+
+  MENU.forEach(app => {
+    $("#menu").append(tombol(app, "item"));
+    $("#kartu").append(tombol(app, ""));
+  });
+
+  const jam = new Date().getHours();
+  $("#salam").textContent = "Selamat " + (jam < 11 ? "Pagi" : jam < 15 ? "Siang" : jam < 18 ? "Sore" : "Malam");
+  $("#tanggal").textContent = new Date().toLocaleDateString("id-ID", { weekday:"long", day:"numeric", month:"long", year:"numeric" });
+  $("#toggle").onclick = () => aturMenu(!document.body.classList.contains("tutup"));
+  $("#pulang").onclick = () => tampil(null, "Beranda");
+  aturMenu(hp());
 </script>
 </body>
 </html>
