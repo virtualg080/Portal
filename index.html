@@ -76,9 +76,14 @@
   nav .item:nth-child(1),.kartu button:nth-child(1){animation-delay:.2s}
   nav .item:nth-child(2),.kartu button:nth-child(2){animation-delay:.32s}
   nav .item:nth-child(3),.kartu button:nth-child(3){animation-delay:.44s}
-  @keyframes buka{from{opacity:0;clip-path:circle(0 at 0 50%)}to{opacity:1;clip-path:circle(150% at 0 50%)}}
-  iframe{animation:buka .7s ease-out}
   @media(prefers-reduced-motion:reduce){ *{animation:none!important} }
+
+  /* ===== Transisi halus ===== */
+  iframe,#beranda{opacity:0;visibility:hidden;transform:translateY(14px) scale(.99);
+         transition:opacity .45s ease,transform .55s cubic-bezier(.22,1,.36,1),visibility .45s}
+  iframe.lihat,#beranda.lihat{opacity:1;visibility:visible;transform:none}
+  #beranda{position:absolute;inset:0;height:auto}
+  main{background:#030711;overflow:hidden}
 </style>
 </head>
 <body>
@@ -95,7 +100,7 @@
   <header><h1 id="judul">Beranda</h1></header>
   <main>
     <div id="muat" hidden></div>
-    <div id="beranda">
+    <div id="beranda" class="lihat">
       <div class="isi">
         <h2 id="salam">Selamat Datang</h2>
         <p>Silakan pilih layanan</p>
@@ -139,8 +144,8 @@
 
   function tampil(url, nama) {
     aktif = url;
-    frames.forEach((f, u) => f.hidden = u !== url);
-    $("#beranda").hidden = url !== null;
+    frames.forEach((f, u) => f.classList.toggle("lihat", u === url && f.dataset.siap === "ya"));
+    $("#beranda").classList.toggle("lihat", url === null);
     $("#muat").hidden = url === null || frames.get(url).dataset.siap === "ya";
     $("#judul").textContent = nama;
     MENU.forEach((app, i) => $("#menu").children[i].classList.toggle("aktif", app.url === url));
@@ -151,7 +156,7 @@
     if (!frames.has(app.url)) {
       const f = document.createElement("iframe");
       f.title = app.nama;
-      f.onload = () => { f.dataset.siap = "ya"; if (aktif === app.url) $("#muat").hidden = true; };
+      f.onload = () => { f.dataset.siap = "ya"; if (aktif === app.url) { f.classList.add("lihat"); $("#muat").hidden = true; } };
       f.src = app.url;
       $("main").append(f);
       frames.set(app.url, f);
