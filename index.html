@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b0b0d">
+<meta name="theme-color" content="#030711">
 <title>Portal Aplikasi</title>
 <style>
   @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap");
-  :root{--emas:#d4af37;--terang:#f3dc92;--garis:rgba(212,175,55,.28);
+  :root{--emas:#00c8ff;--terang:#6ee7ff;--garis:rgba(0,200,255,.28);
         --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif}
   *{box-sizing:border-box;margin:0;padding:0}
   [hidden]{display:none!important}
-  body{height:100vh;height:100dvh;overflow:hidden;color:#e9e2cf;
+  body{height:100vh;height:100dvh;overflow:hidden;color:#dbeafe;
        font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
-       background:radial-gradient(circle at 12% 8%,#3d3113,transparent 42%),
-                  radial-gradient(circle at 88% 92%,#2a2110,transparent 48%),#0a0a0c}
+       background:radial-gradient(circle at 12% 8%,#062a5c,transparent 42%),
+                  radial-gradient(circle at 88% 92%,#04204a,transparent 48%),#030711}
   button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   button:focus-visible{outline:2px solid var(--terang);outline-offset:2px}
 
   aside{position:fixed;top:12px;bottom:12px;left:12px;width:256px;z-index:5;padding:22px 14px;
         display:flex;flex-direction:column;border-radius:24px;border:1px solid var(--garis);
-        background:linear-gradient(160deg,rgba(48,40,22,.62),rgba(14,13,11,.68));
+        background:linear-gradient(160deg,rgba(10,42,82,.62),rgba(3,10,24,.72));
         -webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);
         box-shadow:0 20px 50px #0008,inset 0 1px 0 #ffffff14;transition:transform .35s,visibility .35s}
   body.tutup aside{transform:translateX(-120%);visibility:hidden}
@@ -29,15 +29,15 @@
   nav{flex:1;overflow-y:auto}
   .item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:9px 10px;
         margin:6px 0;border-radius:16px;border:1px solid transparent;transition:.2s}
-  .item:hover{background:rgba(212,175,55,.12);border-color:var(--garis)}
-  .item.aktif{background:linear-gradient(135deg,var(--terang),#ad8627);color:#17130a;font-weight:700}
+  .item:hover{background:rgba(0,200,255,.12);border-color:var(--garis)}
+  .item.aktif{background:linear-gradient(135deg,var(--terang),#0a6cff);color:#020a18;font-weight:700}
   .ikon{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:12px;
         font-size:19px;background:#00000059;border:1px solid var(--garis)}
-  footer{font-size:12px;color:#8d8570;text-align:center;padding-top:12px}
+  footer{font-size:12px;color:#6f89ad;text-align:center;padding-top:12px}
 
   #toggle{position:fixed;top:50%;left:280px;transform:translateY(-50%);z-index:6;
           width:30px;height:60px;border-radius:15px;font-size:22px;color:var(--terang);
-          background:rgba(20,18,14,.75);border:1px solid var(--emas);
+          background:rgba(5,18,40,.8);border:1px solid var(--emas);
           -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:left .35s}
   body.tutup #toggle{left:4px}
 
@@ -50,7 +50,7 @@
   #beranda{height:100%;overflow-y:auto;display:flex;padding:28px 40px}
   .isi{margin:auto;width:100%;max-width:720px;text-align:center}
   .isi h2{font:500 clamp(32px,7vw,52px) var(--serif);color:var(--terang)}
-  .isi p{color:#a89f8a;margin:6px 0 28px}
+  .isi p{color:#8aa4c8;margin:6px 0 28px}
   .kartu{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
   .kartu button{padding:24px 16px;border-radius:20px;border:1px solid var(--garis);
                 background:linear-gradient(160deg,#ffffff0f,#ffffff03);transition:.25s}
@@ -63,6 +63,22 @@
   @keyframes jalan{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
   @media(min-width:701px){ body:not(.tutup) .utama{padding-left:280px} }
   @media(prefers-reduced-motion:reduce){ *{transition:none!important} }
+
+  /* ===== Neon & reveal ===== */
+  aside{box-shadow:0 0 24px rgba(0,200,255,.3),inset 0 0 18px rgba(0,200,255,.08)}
+  .merek,h1,.isi h2{text-shadow:0 0 8px #00c8ff,0 0 22px #00c8ff99}
+  .item.aktif,#toggle,.kartu button:hover{box-shadow:0 0 18px rgba(0,200,255,.6)}
+  @keyframes reveal{from{opacity:0;clip-path:inset(0 100% 0 0);transform:translateX(-18px)}
+                    to{opacity:1;clip-path:inset(-20px -20px -20px -20px);transform:none}}
+  nav .item,.kartu button,.isi h2,.isi p{animation:reveal .7s cubic-bezier(.2,.7,.2,1) backwards}
+  body.tutup nav .item{animation:none}
+  .isi p{animation-delay:.12s}
+  nav .item:nth-child(1),.kartu button:nth-child(1){animation-delay:.2s}
+  nav .item:nth-child(2),.kartu button:nth-child(2){animation-delay:.32s}
+  nav .item:nth-child(3),.kartu button:nth-child(3){animation-delay:.44s}
+  @keyframes buka{from{opacity:0;clip-path:circle(0 at 0 50%)}to{opacity:1;clip-path:circle(150% at 0 50%)}}
+  iframe{animation:buka .7s ease-out}
+  @media(prefers-reduced-motion:reduce){ *{animation:none!important} }
 </style>
 </head>
 <body>
